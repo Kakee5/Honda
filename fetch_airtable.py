@@ -27,7 +27,16 @@ def fetch(base, table):
             ["curl", "-s", "-H", f"Authorization: Bearer {TOKEN}", url]
         )
         data = json.loads(out)
-        records.extend(data.get("records", []))
+        # Airtable reports problems as {"error": ...} with no "records" key. Without
+        # this check the old code fell back to [] and happily wrote an empty file,
+        # so an expired token silently wiped raw/*.json (and would wipe the whole
+        # site on the next build+push). Fail loudly instead.
+        if "records" not in data:
+            raise SystemExit(
+                f"Airtable API error for base {base} table {table}: "
+                f"{json.dumps(data.get('error', data), ensure_ascii=False)}"
+            )
+        records.extend(data["records"])
         offset = data.get("offset")
         if not offset:
             break
@@ -36,5 +45,19 @@ def fetch(base, table):
 
 for name, base, table, slug in SOURCES:
     recs = fetch(base, table)
-    (outdir / f"{slug}.json").write_text(json.dumps(recs, ensure_ascii=False, indent=2), encoding="utf-8")
+    dest = outdir / f"{slug}.json"
+    # Second guard: never replace a populated dump with an empty one. A table that
+    # really is empty is indistinguishable here from a silent API/network failure,
+    # and the existing file is the only copy of the data outside git.
+    if not recs and dest.exists():
+        try:
+            existing = json.loads(dest.read_text(encoding="utf-8"))
+        except Exception:
+            existing = []
+        if existing:
+            raise SystemExit(
+                f"{name}: fetched 0 records but raw/{slug}.json already holds "
+                f"{len(existing)}. Refusing to overwrite. Check the token/base access."
+            )
+    dest.write_text(json.dumps(recs, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"{name}: {len(recs)} records -> raw/{slug}.json")
