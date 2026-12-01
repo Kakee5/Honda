@@ -776,9 +776,9 @@ window.SITE_DATA = {
       "address": "元朗富業街1號",
       "gmap": "https://maps.app.goo.gl/ys3aRNUt52XNUUKm7",
       "amap": "https://surl.amap.com/77lBf41A074",
-      "waze": "https://ul.waze.com/ul?place=ChIJ540o2oX6AzQR1jxdq8pJQmQ&ll=22.43367220%2C114.02335340&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
+      "waze": "https://ul.waze.com/ul?place=ChIJ540o2oX6AzQR1jxdq8pJQmQ&ll=22.45125970%2C114.02823070&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location",
       "images": [
-        "assets/locations/rec5iFzQKbsUobpUD_0.jpg"
+        "assets/locations/alignment_formula_shopfront.jpg"
       ],
       "videos": []
     },

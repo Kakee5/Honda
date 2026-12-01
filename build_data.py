@@ -118,6 +118,9 @@ def build_diy(slug):
 # Used e.g. for 車會會址 where the club logo was supplied directly, not via Airtable.
 MANUAL_LOC_IMAGES = {
     "recQepS3t6IzlBgQ4": ["assets/locations/39761872-4700-4c3f-aeaf-d4fed29685b4.JPG"],  # 車會會址
+    # Alignment Formula: 門面照，搬去元朗富業街新址後拍。排第一所以會做卡片預覽圖，
+    # Airtable 嗰張舊內景照仍然保留，排在後面，點開 lightbox 睇得到。
+    "rec5iFzQKbsUobpUD": ["assets/locations/alignment_formula_shopfront.jpg"],
 }
 
 # The club's own address is pinned to the top of 推薦地點; everything else keeps the
